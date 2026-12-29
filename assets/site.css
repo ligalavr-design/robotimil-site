@@ -155,7 +155,7 @@ footer{background:var(--king);color:#fff;padding:clamp(48px,7vw,100px) 0 clamp(3
 .signup .sub{margin-bottom:clamp(20px,2.4vw,32px)}
 .signup a:not(.btn){font-weight:800;text-underline-offset:3px;overflow-wrap:anywhere}
 .alt{margin:14px 0 0}
-.alt a{display:inline-block;padding:10px 0;font-weight:700;text-underline-offset:4px}
+.alt a{display:inline-block;padding:10px 0;margin-inline-end:18px;font-weight:700;text-underline-offset:4px}
 #list,.doc h2[id]{scroll-margin-top:16px}
 
 /* repairs n2-885: hint for screen readers, current page in the menu */
@@ -163,3 +163,4 @@ footer{background:var(--king);color:#fff;padding:clamp(48px,7vw,100px) 0 clamp(3
 .nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px}
 /* P1013: inline mail links get a 40px touch area */
 p a[href^="mailto:"]{display:inline-block;padding:8px 0}
+@media(max-width:359px){.nav a{padding:11px 5px;font-size:14.5px}}
