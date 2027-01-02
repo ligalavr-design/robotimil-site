@@ -47,7 +47,7 @@ h1{font-weight:900;font-size:var(--h1);line-height:.86;margin:0}
 .tag{display:inline-block;margin:0;font-weight:800;font-size:15px;line-height:1.4;border-radius:999px;padding:4px 14px}
 .tag.demo{background:var(--crown);color:var(--ink)}
 .tag.real{background:#15803d;color:#fff}
-@media (min-width:900px){
+@media (min-width:900px) and (min-aspect-ratio:1/1){
   .film-bg{display:block;position:absolute;inset:-40px;z-index:-3;background:url('hero-robot.jpg') center/cover;filter:blur(28px) brightness(.5)}
   .film-v{inset:0 auto 0 0;width:auto;aspect-ratio:9/16}
   .film-hero::after{background:linear-gradient(180deg,rgba(0,0,0,.75) 0,rgba(0,0,0,0) 17%)}
