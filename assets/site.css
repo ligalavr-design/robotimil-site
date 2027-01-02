@@ -25,38 +25,55 @@ mark.open{background:#fff3bf;color:var(--ink);font-weight:800;padding:0 6px;bord
 .nav a{color:#fff;font-weight:600;font-size:16px;text-decoration:none;padding:10px 16px;border-radius:999px;transition:background .2s,color .2s}
 .nav a:hover{background:#fff;color:var(--ink)}
 
-/* the stage: one saturated field, the name as a poster */
+/* shared: the top field of the inner pages, headings, buttons */
 .stage{background:var(--king);color:#fff}
-.stage.full{min-height:100svh}
-.hero{display:grid;grid-template-columns:1.2fr .8fr;column-gap:var(--gap);align-items:start;padding:clamp(6px,1.2vw,18px) 0 clamp(48px,6vw,92px)}
-h1{grid-column:1/-1;font-weight:900;font-size:var(--h1);line-height:.86;margin:0}
-h1 span{display:block}
-.pitch{padding-top:clamp(22px,3vw,46px)}
-.lead{font-size:clamp(21px,2.5vw,38px);line-height:1.2;font-weight:700;margin:0 0 clamp(22px,2.6vw,36px);max-width:19em}
+h1{font-weight:900;font-size:var(--h1);line-height:.86;margin:0}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;min-height:60px;font-weight:800;font-size:18px;text-decoration:none;border-radius:999px;padding:0 28px;transition:border-radius .3s}
 .btn:hover{border-radius:16px}
 .btn.y{background:var(--crown);color:var(--ink)}
 .btn.w{background:#fff;color:var(--ink)}
 
-/* the meme machine */
-.machine{position:relative;z-index:2;justify-self:center;width:min(430px,100%)}
-.disc{position:relative;z-index:1;width:min(280px,66%);aspect-ratio:1;margin:0 auto -30px;border-radius:50%;background:#ede4ff;display:flex;align-items:center;justify-content:center}
-.disc .msc{width:86%;height:86%;display:none}
-.disc .msc.on{display:inline-flex;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
-.meme{position:relative;z-index:2;background:#fff;color:var(--ink);border-radius:30px;padding:22px 22px 16px;transform:rotate(-1.6deg)}
-.meme .t{font-weight:900;font-size:clamp(22px,2.3vw,28px);line-height:1.15;margin:0 0 12px;min-height:2.3em}
-.meme .b{font-weight:700;font-size:clamp(18px,1.7vw,21px);line-height:1.3;background:var(--crown);border-radius:18px;padding:12px 16px;margin:0;min-height:3.6em;display:flex;align-items:center}
-.memebar{display:flex;gap:10px;margin-top:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.next{font:800 17px Heebo,Arial,sans-serif;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:0 22px;min-height:48px;cursor:pointer;transition:border-radius .3s}
-.next:hover{border-radius:14px}
-.wa{font-weight:700;font-size:16px;color:var(--ink);text-underline-offset:4px;padding:12px 0}
-.meme a:focus-visible,.meme button:focus-visible{outline:4px solid var(--king);box-shadow:none}
-@keyframes pop{from{transform:scale(.7) rotate(-8deg)}to{transform:none}}
+/* first screen: our robot film, full screen. The film is 9:16: phones crop its sides, wide screens show it whole beside the text */
+.film-hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#14100d;color:#fff;isolation:isolate}
+.film-bg{display:none}
+.film-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-2}
+.film-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.72) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 52%,rgba(0,0,0,.8) 76%,rgba(0,0,0,.92) 100%)}
+.film-in{height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.film-copy{padding-bottom:max(22px,env(safe-area-inset-bottom))}
+.film-copy h1{font-weight:900;font-size:clamp(34px,9.6vw,50px);line-height:1.04;margin:10px 0 18px;max-width:11em;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.film-act{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}
+.film-pause{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.45);color:#fff;font-size:14px;cursor:pointer}
+.tag{display:inline-block;margin:0;font-weight:800;font-size:15px;line-height:1.4;border-radius:999px;padding:4px 14px}
+.tag.demo{background:var(--crown);color:var(--ink)}
+.tag.real{background:#15803d;color:#fff}
 @media (min-width:900px){
-  h1 .a,h1 .b{display:inline}
-  .machine{margin-top:calc(var(--h1) * -.86)}
+  .film-bg{display:block;position:absolute;inset:-40px;z-index:-3;background:url('hero-robot.jpg') center/cover;filter:blur(28px) brightness(.5)}
+  .film-v{inset:0 auto 0 0;width:auto;aspect-ratio:9/16}
+  .film-hero::after{background:linear-gradient(180deg,rgba(0,0,0,.75) 0,rgba(0,0,0,0) 17%)}
+  .film-copy{position:absolute;inset-inline-start:var(--side);inset-inline-end:calc(100vh * .5625 + 40px);top:50%;transform:translateY(-50%)}
+  .film-copy h1{font-size:clamp(46px,4.8vw,84px)}
+  .film-copy .film-act{justify-content:flex-start}
+  .film-in{max-width:none}
 }
+
+/* today's film: newest entry first and large */
+.today{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--gap)}
+.today>li{background:#fff;border-radius:var(--r);padding:16px}
+.today>li:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:var(--gap);align-items:start}
+.today video{display:block;width:100%;aspect-ratio:9/16;border-radius:calc(var(--r) - 12px);background:#14100d}
+.today h3{font-weight:900;font-size:clamp(24px,3vw,44px);line-height:1.05;margin:12px 0 8px}
+.today .meta{display:flex;align-items:center;gap:10px;margin:0;font-weight:700;font-size:15px}
+.today .credit{margin:0 0 8px;font-size:16px}
+.today summary{cursor:pointer;font-weight:800;padding:10px 0}
+.today .six{padding-inline-start:22px}
+.today .six li{margin-bottom:6px}
+.buy{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--gap)}
+.buy li{background:#fff;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;align-items:flex-start}
+.buy h3{font-weight:900;font-size:26px;line-height:1.1;margin:0}
+.buy .model{margin:4px 0 10px;font-weight:700;color:var(--king-d)}
+.buy p{margin:0 0 10px}
+.buy a{margin-top:auto;padding:10px 0;font-weight:800;color:var(--king-d);text-underline-offset:3px}
 
 /* sections */
 section{padding:clamp(64px,9vw,140px) 0 0}
@@ -128,8 +145,7 @@ footer{background:var(--king);color:#fff;padding:clamp(48px,7vw,100px) 0 clamp(3
 .draft{background:#fff3bf;border:2px dashed var(--ink);border-radius:18px;padding:10px 16px;font-weight:700}
 
 @media (max-width:899px){
-  .hero{grid-template-columns:1fr}
-  .machine{margin-top:clamp(28px,6vw,48px)}
+  .today>li:first-child{grid-template-columns:1fr}
   .rooms{grid-template-columns:1fr}
   .room.hub{flex-direction:column;align-items:flex-start}
   .row{grid-template-columns:1fr;gap:10px}
@@ -145,8 +161,7 @@ footer{background:var(--king);color:#fff;padding:clamp(48px,7vw,100px) 0 clamp(3
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .disc .msc.on{animation:none}
-  .btn,.next,.join,.nav a,.links a,.ways .w{transition:none}
+  .btn,.join,.nav a,.links a,.ways .w{transition:none}
 }
 
 /* mailing list: one panel on the first colour, the rooms' radius */
